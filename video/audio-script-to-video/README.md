@@ -2,10 +2,6 @@
 
 把旁白音频和文案制作为本地 MG 风格讲解视频的 Skill，默认交付 3:4 竖版，也可按需输出 4:3 横版。本文是项目入口；Agent 执行时从 [SKILL.md](SKILL.md) 的流程开始。
 
-![横版四张版式参考帧：开场、税率比较、测算列表、提醒](reference/sheets/overview-horizontal.png)
-
-> 上图是横版速览。竖版预览见 [竖版速览](reference/sheets/overview-vertical.png)，画面解读见 [版式标准](reference/README.md)。
-
 ## 交付内容
 
 | 内容 | 用在哪里 | 说明 |
@@ -16,25 +12,15 @@
 | [illustration.md](illustration.md) | 图表与图标 | 流程、时间线、对比图 |
 | [palette.md](palette.md) | 配色 | 颜色角色、对比度与风险提示 |
 | [audio.md](audio.md) | 配乐与音效 | 5 个内置 WAV 的用途与混音 |
-| [reference/](reference/README.md) | 版式标准 | 9 张代表帧、2 张速览及版式说明，不打包成片 |
 
-## 标准画幅与代表帧
+## 输出画幅
 
-两支成片共四个标准依据：金额焦点、同尺度比较、分层提醒、独立双画幅。下表列出目标画幅及静态参考：
+| 版式 | 目标像素 |
+| --- | --- |
+| 横版 4:3 | 1440×1080 |
+| 竖版 3:4 | 1080×1440 |
 
-| 版式 | 横版 4:3 | 竖版 3:4 |
-| --- | --- | --- |
-| 输出像素 | 1440×1080 | 1080×1440 |
-| 取景标准 | [横版 4 张速览](reference/sheets/overview-horizontal.png) | [竖版 4 张速览](reference/sheets/overview-vertical.png) |
-| 同口径测算 | ![横版四方案测算](reference/frames/horizontal-4x3-t140.png) | ![竖版四方案测算](reference/frames/vertical-3x4-t140.png) |
-
-**先看金额焦点。** 年缴额度用大字号和中轴排法，单位、口径与数值有明确层级。[横版开场](reference/frames/horizontal-4x3-t0.png) · [竖版开场](reference/frames/vertical-3x4-t0.png)。
-
-**再看同尺度比较。** 单行给费率与金额配对，列表让方案、累计缴费、条形和测算结果一一对应；示例说明在相同条件下比较。图中是演示数据，不是收益承诺；这些画面用于参考标准，并非必须逐字复刻的模板。[横版税率](reference/frames/horizontal-4x3-t47.png) · [横版测算](reference/frames/horizontal-4x3-t140.png) · [竖版测算](reference/frames/vertical-3x4-t140.png) · [测算条件](reference/frames/vertical-3x4-t100.png)。
-
-**最后看风险分层。** 保证利益和非保证利益用文字兼底色区分；横版并列卡、竖版上下叠放，排版变了，语义和阅读层级保留。[横版提醒](reference/frames/horizontal-4x3-t172.png) · [竖版提醒](reference/frames/vertical-3x4-t158.png)。
-
-这里只保留 9 张不同画面的说明帧和 2 张速览图作版式参考，**交付包不包含完整 MP4**。抽帧用于提取标准，不是整片分镜；其余版式规则及文件索引见 [版式标准](reference/README.md)。
+默认交付竖版，需要横版时按同一份旁白、字幕时间轴和分镜重新排版。成片视频是调用 Skill 后生成的结果，不作为项目文件保存。
 
 ## 环境与运行
 
@@ -71,17 +57,15 @@ python scripts/transcribe.py 旁白音频 词时间.json --model small --languag
 python scripts/transcribe.py --help
 ```
 
-在项目 `.venv` 中执行时，把 `python` 换成对应解释器路径。`export_mp4.py` 检查比例和总时长（允许 120 ms 差值），合成后做完整解码；`transcribe.py` 提供词级时间供后续对轴。实际分镜、动画、字幕和混音按语料制作，这些静帧只用来参考版式，不是已完成的渲染输入。Windows 上 `setup.md` 指定的 FFmpeg 工具可用 `--ffmpeg`、`--ffprobe` 显式覆盖。
+在项目 `.venv` 中执行时，把 `python` 换成对应解释器路径。`export_mp4.py` 检查比例和总时长（允许 120 ms 差值），合成后做完整解码；`transcribe.py` 提供词级时间供后续对轴。实际分镜、动画、字幕和混音按每次输入制作。Windows 上 `setup.md` 指定的 FFmpeg 工具可用 `--ffmpeg`、`--ffprobe` 显式覆盖。
 
 ## 素材和许可
 
 - 本仓库的 Skill 文档和脚本以 [MIT License](LICENSE) 提供；`assets/audio/` 为项目随附的原创合成配乐、音效素材，[audio.md](audio.md) 记录其用途。
-- [reference/](reference/README.md) 是用户提供的第三方产品样片静帧。仅作项目参考，不纳入 MIT 授权范围；如需再使用，请先确认相关权利和授权范围。
-- 项目不含两支完整参考视频；其余抽样预览也不进入交付。更少文件减少无关素材，但不能替代对参考图中产品名称、品牌或画面使用的授权确认。模板 MIT 许可不等于该成片的商业使用许可。
 - 运行新生成的视频前，请用户提供授权使用的音频、文案和参考素材。
 
 ## 已做的核验
 
 - 已发布到公开仓库：[skills / video / audio-script-to-video](https://github.com/ej7038825-cpu/skills/tree/main/video/audio-script-to-video)。仓库根目录是多个 Skill 的集合，本项目位于 `video/audio-script-to-video/`。
 - 原目录的 `SKILL.md`、`setup.md`、`storyboard.md`、`audio.md`、`illustration.md`、`palette.md`、两份脚本与 5 个 WAV 均按内容核对保留原样，原文件未改动。
-- 参考画面来自用户提供的横竖成片，只将精选的 9 张单帧及 2 张速览放入交付；抽帧仅缩小，不含放大修复。本次没有新制作成片。
+- 仓库只保留 Skill 运行所需文档、脚本和内置音频；不包含成片视频或效果参考截图。
