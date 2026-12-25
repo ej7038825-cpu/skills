@@ -1,0 +1,15 @@
+# Local environments, generated renders and model caches
+.venv/
+__pycache__/
+*.py[cod]
+work/
+output_video/
+.cache/
+models/
+*.tmp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
