@@ -16,8 +16,7 @@
 | [illustration.md](illustration.md) | 图表与图标 | 流程、时间线、对比图 |
 | [palette.md](palette.md) | 配色 | 颜色角色、对比度与风险提示 |
 | [audio.md](audio.md) | 配乐与音效 | 5 个内置 WAV 的用途与混音 |
-| [使用说明.docx](使用说明.docx) | 桌面端使用参考 | 原使用说明文档，保留原始内容 |
-| [reference/](reference/README.md) | 版式标准 | 9 张代表帧、2 张速览及使用说明，不打包成片 |
+| [reference/](reference/README.md) | 版式标准 | 9 张代表帧、2 张速览及版式说明，不打包成片 |
 
 ## 标准画幅与代表帧
 
@@ -77,12 +76,12 @@ python scripts/transcribe.py --help
 ## 素材和许可
 
 - 本仓库的 Skill 文档和脚本以 [MIT License](LICENSE) 提供；`assets/audio/` 为项目随附的原创合成配乐、音效素材，[audio.md](audio.md) 记录其用途。
-- [reference/](reference/README.md) 是用户提供的第三方产品样片静帧。仅作项目参考，不纳入 MIT 授权范围；如需再使用，请先确认相关权利和授权范围。`使用说明.docx` 保留原作者版本。
+- [reference/](reference/README.md) 是用户提供的第三方产品样片静帧。仅作项目参考，不纳入 MIT 授权范围；如需再使用，请先确认相关权利和授权范围。
 - 项目不含两支完整参考视频；其余抽样预览也不进入交付。更少文件减少无关素材，但不能替代对参考图中产品名称、品牌或画面使用的授权确认。模板 MIT 许可不等于该成片的商业使用许可。
-- `使用说明.docx` 中出现的第三方软件以文档描述为准，文档内容不改变本仓库的 MIT 许可范围。运行新生成的视频前，请用户提供授权使用的音频、文案和参考素材。
+- 运行新生成的视频前，请用户提供授权使用的音频、文案和参考素材。
 
 ## 已做的核验
 
 - 已发布到公开仓库：[skills / video / audio-script-to-video](https://github.com/ej7038825-cpu/skills/tree/main/video/audio-script-to-video)。仓库根目录是多个 Skill 的集合，本项目位于 `video/audio-script-to-video/`。
-- 原目录的 `SKILL.md`、`setup.md`、`storyboard.md`、`audio.md`、`illustration.md`、`palette.md`、`使用说明.docx`、两份脚本与 5 个 WAV 均按内容核对保留原样，原文件未改动。
+- 原目录的 `SKILL.md`、`setup.md`、`storyboard.md`、`audio.md`、`illustration.md`、`palette.md`、两份脚本与 5 个 WAV 均按内容核对保留原样，原文件未改动。
 - 参考画面来自用户提供的横竖成片，只将精选的 9 张单帧及 2 张速览放入交付；抽帧仅缩小，不含放大修复。本次没有新制作成片。
